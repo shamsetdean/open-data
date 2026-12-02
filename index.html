@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Icônes : Lucide (https://lucide.dev), licence ISC -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'open data dans les collectivités : le guide animé</title>
+<meta name="description" content="Guide animé pour les collectivités : quelles données publier en open data, à partir de quelle taille, avec quelle licence, et comment protéger les données personnelles.">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://shamsetdean.github.io/open-data/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://shamsetdean.github.io/open-data/">
+<meta property="og:title" content="L'open data dans les collectivités : le guide animé">
+<meta property="og:description" content="Qui doit publier, quoi, avec quelle licence. Tout est sourcé, rien n'est inventé.">
+<meta property="og:image" content="https://shamsetdean.github.io/open-data/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="L'open data dans les collectivités, guide animé, avec une base de données dorée">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="L'open data dans les collectivités : le guide animé">
+<meta name="twitter:description" content="Qui doit publier, quoi, avec quelle licence. Tout est sourcé, rien n'est inventé.">
+<meta name="twitter:image" content="https://shamsetdean.github.io/open-data/og-image.png">
+<style>
+  :root{
+    --ink:#14213d; --paper:#fbf8f1; --accent:#e4572e; --teal:#1b998b;
+    --gold:#f3a712; --soft:#e9e4d8; --muted:#5b6478; --white:#ffffff;
+    --navh:52px; --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+  a{color:var(--teal)}
+  img,svg{display:block}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  svg.ico{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  section[id],footer[id]{scroll-margin-top:calc(var(--navh) + 8px)}
+
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+  .right button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--gold);color:var(--ink);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;transition:top .2s}
+  .skip:focus{top:12px}
+  .hint-kbd{font-size:.82rem;color:var(--muted);margin-top:10px}
+  #progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--accent),var(--gold),var(--teal));z-index:60}
+
+  /* Navigation */
+  nav{position:sticky;top:0;height:var(--navh);background:rgba(251,248,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--soft);z-index:50}
+  nav .wrap{height:100%;display:flex;align-items:center;gap:20px;overflow-x:auto;white-space:nowrap;font-size:.88rem;scrollbar-width:none}
+  nav .wrap::-webkit-scrollbar{display:none}
+  nav a{text-decoration:none;color:var(--muted);font-weight:600;position:relative;padding:4px 0}
+  nav a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--accent);transition:width .3s}
+  nav a:hover,nav a.active{color:var(--ink)}
+  nav a.active::after,nav a:hover::after{width:100%}
+
+  /* Hero */
+  header.hero{min-height:92vh;display:flex;flex-wrap:wrap;align-content:center;align-items:center;position:relative;overflow:hidden;background:var(--ink);color:var(--paper);padding:80px 0}
+  .hero .wrap{position:relative;z-index:2;flex:1 1 100%;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;width:100%}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .shield-box{display:none}}
+  .tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:4px 14px;border-radius:999px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+  .hero h1{font-size:clamp(2.3rem,5.4vw,4.3rem);margin:20px 0 16px}
+  .hero h1 .typed{color:var(--gold);border-right:3px solid var(--gold);padding-right:4px;animation:caret 1s step-end infinite}
+  @keyframes caret{50%{border-color:transparent}}
+  .hero p{max-width:560px;font-size:1.12rem;opacity:.9}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--white);padding:14px 24px;border-radius:12px;text-decoration:none;font-weight:700;border:none;cursor:pointer;font:inherit;font-weight:700;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(228,87,46,.35)}
+  .hero .btn{margin-top:30px}
+  .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+  @keyframes rip{to{transform:scale(4);opacity:0}}
+  .brand{position:absolute;top:22px;left:max(24px,calc((100% - 1080px) / 2 + 24px));z-index:3;display:flex;align-items:center;gap:10px;color:var(--paper);text-decoration:none;opacity:0;animation:slidein .5s .1s ease forwards}
+  .brand-mark{width:38px;height:38px;transition:transform .4s}
+  .brand:hover .brand-mark{transform:rotate(-6deg) scale(1.06)}
+  .brand span{display:flex;flex-direction:column;line-height:1.05}
+  .brand b{font-family:Georgia,serif;font-size:1.15rem;letter-spacing:.02em}
+  .brand small{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+  @media(max-width:860px){.brand{position:relative;top:auto;left:auto;margin:0 24px 18px}}
+  .socials{position:absolute;top:24px;right:max(24px,calc((100% - 1080px) / 2 + 24px));z-index:3;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;max-width:calc(100% - 48px)}
+  .socials a{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:var(--paper);text-decoration:none;border:1px solid rgba(251,248,241,.22);padding:6px 12px;border-radius:999px;opacity:0;animation:slidein .5s ease forwards;transition:background .25s,border-color .25s,transform .25s,color .25s}
+  .socials a svg.ico{width:14px;height:14px;transition:transform .4s}
+  .socials a:hover{background:var(--gold);border-color:var(--gold);color:var(--ink);transform:translateY(-2px)}
+  .socials a:hover svg.ico{transform:scale(1.2) rotate(-8deg)}
+  .socials a:nth-of-type(1){animation-delay:.2s}.socials a:nth-of-type(2){animation-delay:.3s}.socials a:nth-of-type(3){animation-delay:.4s}.socials a:nth-of-type(4){animation-delay:.5s}.socials a:nth-of-type(5){animation-delay:.6s}
+  @keyframes slidein{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+  @media(max-width:860px){.socials{position:relative;top:auto;right:auto;justify-content:flex-start;padding:0 24px;margin-bottom:24px;max-width:none}}
+  .bits{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .bit{position:absolute;top:-40px;font-family:"Courier New",monospace;color:var(--teal);opacity:.3;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh)}}
+  .shield-box{display:flex;justify-content:center}
+  .shield{width:100%;max-width:320px;animation:float 5s ease-in-out infinite}
+  .shield .draw{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 2.4s .3s ease forwards}
+  .shield .lock{transform-origin:100px 125px;animation:pop .6s 2.2s both cubic-bezier(.3,1.6,.6,1)}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;width:26px;height:42px;border:2px solid rgba(251,248,241,.5);border-radius:14px}
+  .scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:wheel 1.6s infinite}
+  @keyframes wheel{to{transform:translateY(14px);opacity:0}}
+
+  /* Sections */
+  section{padding:96px 0;border-bottom:1px solid var(--soft);position:relative}
+  section:nth-of-type(even){background:#f5f1e6}
+  .kicker{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+  section h2{font-size:clamp(1.8rem,3.8vw,2.7rem);margin:8px 0 16px}
+  .lead{font-size:1.08rem;color:var(--muted);max-width:740px}
+  .ref{display:inline-block;margin-top:8px;font-size:.78rem;background:var(--soft);padding:2px 9px;border-radius:6px;color:var(--ink)}
+  .grid{display:grid;gap:18px;margin-top:36px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:860px){.g3{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.g3,.g2{grid-template-columns:1fr}section{padding:70px 0}}
+
+  /* Apparition échelonnée */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+  .reveal.on{opacity:1;transform:none}
+
+  /* Frise */
+  .tl{background:var(--white);border-radius:var(--radius);padding:24px;border-top:6px solid var(--c,var(--teal));box-shadow:0 6px 20px rgba(20,33,61,.07);height:100%}
+  .tl .yr{font-family:Georgia,serif;font-size:2.2rem;color:var(--c,var(--teal));line-height:1}
+  .tl b{display:block;margin:10px 0 6px}
+
+  /* Inclinaison au survol */
+  .tilt{transition:transform .2s ease;transform-style:preserve-3d;will-change:transform}
+
+  /* Détecteur */
+  .chip{background:var(--white);border:2px solid var(--soft);border-radius:14px;padding:18px;cursor:pointer;font-weight:600;transition:border-color .25s,background .25s,transform .25s;user-select:none;height:100%}
+  .chip .who{display:inline-block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px;display:block}
+  .chip:hover{transform:translateY(-3px);border-color:var(--ink)}
+  .chip .ans{display:block;font-weight:400;font-size:.9rem;margin-top:0;max-height:0;opacity:0;overflow:hidden;transition:all .4s}
+  .chip.open .ans{max-height:160px;opacity:1;margin-top:10px}
+  .chip.yes.open{border-color:var(--teal);background:#e8f6f4}
+  .chip.no.open{border-color:var(--gold);background:#fdf3de}
+  .chip.open{animation:shake .4s}
+  @keyframes shake{25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
+
+  /* Cartes retournables : hauteur commune, pas de débordement */
+  .flip{perspective:1000px;cursor:pointer;min-height:240px}
+  .flip-in{display:grid;height:100%;transition:transform .7s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+  .flip.turned .flip-in{transform:rotateY(180deg)}
+  .face{grid-area:1/1;border-radius:var(--radius);padding:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center}
+  .front{background:var(--ink);color:var(--paper)}
+  .front .num{font-family:Georgia,serif;font-size:2.6rem;color:var(--gold);line-height:1}
+  .front h3{font-size:1.25rem;margin-top:10px}
+  .front small{opacity:.6;margin-top:12px;display:flex;align-items:center;gap:6px}
+  .back{background:var(--teal);color:var(--white);transform:rotateY(180deg);font-size:.95rem}
+
+  /* Check-list */
+  .check{display:grid;gap:12px;margin-top:34px}
+  .item{display:flex;gap:16px;align-items:flex-start;background:var(--white);border-radius:14px;padding:18px 20px;cursor:pointer;border:2px solid transparent;transition:border-color .25s,transform .25s}
+  .item:hover{border-color:var(--soft);transform:translateX(6px)}
+  .box{width:30px;height:30px;margin-top:2px;border:2.5px solid var(--ink);border-radius:8px;flex:none;display:grid;place-items:center;transition:all .25s}
+  .box svg{width:18px;height:18px;stroke:var(--white);stroke-width:3;fill:none;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s .1s}
+  .item.done .box{background:var(--teal);border-color:var(--teal);transform:scale(1.1)}
+  .item.done .box svg{stroke-dashoffset:0}
+  .item.done h3{text-decoration:line-through;text-decoration-color:var(--teal)}
+  .item h3{font-family:inherit;font-size:1.04rem}
+  .item p{font-size:.92rem;color:var(--muted)}
+  .meter{margin-top:24px;background:var(--soft);border-radius:999px;height:16px;overflow:hidden}
+  .meter div{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .5s;background-size:200% 100%;animation:shine 3s linear infinite}
+  @keyframes shine{to{background-position:-200% 0}}
+  .meter-label{font-weight:700;margin-top:8px}
+
+  /* Cartes génériques */
+  .card{background:var(--white);border-radius:var(--radius);padding:26px;box-shadow:0 6px 20px rgba(20,33,61,.07);height:100%}
+  .card h3{display:flex;gap:12px;align-items:center;margin-bottom:14px;font-size:1.2rem}
+  .card h3 .ico{color:var(--accent)}
+  .list{list-style:none}
+  .list li{padding:9px 0 9px 26px;position:relative;border-bottom:1px dashed var(--soft)}
+  .list li:last-child{border:none}
+  .list li::before{content:"";position:absolute;left:4px;top:1.05em;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+
+  /* Orbite DPO */
+  .orbit-zone{display:flex;align-items:center;justify-content:center;height:100%;padding:40px 0;overflow:hidden}
+  .orbit{position:relative;width:min(calc(100% - 100px),320px);aspect-ratio:1}
+  .orbit .track{position:absolute;inset:12%;border:2px dashed rgba(20,33,61,.18);border-radius:50%}
+  .orbit .core{position:absolute;inset:33%;border-radius:50%;background:var(--accent);color:var(--white);display:grid;place-items:center;font-family:Georgia,serif;font-size:1.5rem;font-weight:700;animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(228,87,46,.4)}100%{box-shadow:0 0 0 26px rgba(228,87,46,0)}}
+  .ring{position:absolute;inset:0;animation:spin 32s linear infinite}
+  .sat{position:absolute;width:0;height:0;animation:spin 32s linear infinite reverse}
+  .sat span{position:absolute;transform:translate(-50%,-50%);background:var(--ink);color:var(--paper);font-size:.76rem;font-weight:600;padding:6px 10px;border-radius:10px;white-space:nowrap}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .types .type{background:var(--soft);border-radius:14px;padding:18px;height:100%}
+  .type b{display:block;color:var(--accent);margin-bottom:4px}
+  .warn{margin-top:22px;background:#fdf3de;border-left:6px solid var(--gold);padding:18px 20px;border-radius:10px}
+
+  /* Parcours pour devenir DPO */
+  .path{position:relative;margin-top:40px;padding-left:56px}
+  .path .line{position:absolute;left:21px;top:10px;bottom:10px;width:4px;background:var(--soft);border-radius:2px;overflow:hidden}
+  .path .line i{position:absolute;left:0;top:0;width:100%;height:0;background:linear-gradient(var(--teal),var(--gold),var(--accent));transition:height .2s linear}
+  .step{position:relative;background:var(--white);border-radius:var(--radius);padding:22px 24px;margin-bottom:18px;box-shadow:0 6px 20px rgba(20,33,61,.06)}
+  .step:last-child{margin-bottom:0}
+  .step .dot{position:absolute;left:-48px;top:20px;width:34px;height:34px;border-radius:50%;background:var(--white);border:3px solid var(--soft);display:grid;place-items:center;font-weight:800;font-size:.9rem;transition:all .4s}
+  .step.lit .dot{background:var(--teal);border-color:var(--teal);color:var(--white);transform:scale(1.12)}
+  .step h3{font-size:1.15rem;margin-bottom:6px}
+  .bars{display:grid;gap:10px;margin-top:14px}
+  .bar{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;font-size:.9rem}
+  @media(max-width:520px){.bar{grid-template-columns:100px 1fr 44px}}
+  .bar .track2{height:14px;background:var(--soft);border-radius:999px;overflow:hidden}
+  .bar .fill{height:100%;width:0;border-radius:999px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .bar b{text-align:right}
+
+  /* Jeu peut / ne peut pas */
+  .game{margin-top:34px;background:var(--white);border-radius:22px;padding:30px;box-shadow:0 10px 30px rgba(20,33,61,.08)}
+  .game-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-weight:600;font-size:.9rem}
+  .stmt{font-family:Georgia,serif;font-size:1.35rem;margin:20px 0;min-height:3.4em;display:flex;align-items:center;transition:opacity .25s,transform .25s}
+  .stmt.out{opacity:0;transform:translateX(-30px)}
+  .game-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .gbtn{border:none;border-radius:12px;padding:16px;font:inherit;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s}
+  .gbtn:hover:not([disabled]){transform:translateY(-2px)}
+  .gbtn[disabled]{opacity:.55;cursor:default}
+  .gbtn.can{background:#e8f6f4;color:#0f6b61}
+  .gbtn.cannot{background:#fde8e2;color:#a23a1b}
+  .gfeed{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft);display:none}
+  .gfeed.show{display:block;animation:fadeup .35s}
+  @keyframes fadeup{from{opacity:0;transform:translateY(8px)}}
+  .piles{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+  @media(max-width:640px){.piles,.game-btns{grid-template-columns:1fr}}
+  .pile{border-radius:14px;padding:16px;min-height:80px}
+  .pile h4{font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+  .pile.can{background:#e8f6f4} .pile.cannot{background:#fde8e2}
+  .pile div{font-size:.86rem;padding:6px 0;border-bottom:1px dashed rgba(20,33,61,.12);animation:fadeup .4s}
+
+  /* Droits */
+  .rights{margin-top:30px;display:grid;gap:10px}
+  .right{background:var(--white);border-radius:14px;overflow:hidden;border:2px solid transparent;transition:border-color .3s}
+  .right.open{border-color:var(--teal)}
+  .right button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;box-sizing:border-box;padding:18px 22px;font-weight:700}
+  .right .plus{transition:transform .3s;font-size:1.5rem;line-height:1;color:var(--accent)}
+  .right.open .plus{transform:rotate(45deg)}
+  .right .body{max-height:0;overflow:hidden;transition:max-height .4s,padding .4s;padding:0 22px;color:var(--muted)}
+  .right.open .body{max-height:240px;padding-bottom:18px}
+  .delay{display:flex;align-items:center;gap:10px;margin-top:26px;flex-wrap:wrap}
+  .delay .pill{background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-weight:700}
+  .delay .pill.alt{background:var(--gold);color:var(--ink)}
+
+  /* Chrono 72 h */
+  .alarm{margin-top:34px;background:var(--ink);color:var(--paper);border-radius:22px;padding:34px;display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:center}
+  @media(max-width:720px){.alarm{grid-template-columns:1fr;text-align:center}.alarm .steps3{text-align:left}}
+  .clock{width:190px;height:190px;margin:0 auto;position:relative}
+  .clock svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .clock .val{position:absolute;inset:0;display:grid;place-items:center;font-family:Georgia,serif;font-size:2.3rem;color:var(--gold)}
+  .alarm.ringing .clock{animation:shake .3s 3}
+  .steps3{display:grid;gap:10px;margin:16px 0}
+  .steps3 div{background:rgba(255,255,255,.08);padding:12px 14px;border-radius:10px}
+  .alarm .ref{background:rgba(255,255,255,.12);color:inherit}
+
+  /* Sanctions */
+  .lvl{border-radius:var(--radius);padding:24px;color:var(--white);height:100%}
+  .lvl .big{font-family:Georgia,serif;font-size:2.1rem;display:block;line-height:1.1;margin-bottom:8px}
+  .counter{font-variant-numeric:tabular-nums}
+
+  /* Quiz */
+  .quiz{margin-top:30px;background:var(--white);border-radius:22px;padding:32px;box-shadow:0 10px 30px rgba(20,33,61,.08);position:relative;overflow:hidden}
+  .q-head{display:flex;justify-content:space-between;color:var(--muted);font-weight:600;font-size:.9rem}
+  .q-bar{height:6px;background:var(--soft);border-radius:999px;margin-top:10px;overflow:hidden}
+  .q-bar i{display:block;height:100%;background:var(--accent);transition:width .4s}
+  .q-text{font-family:Georgia,serif;font-size:1.4rem;margin:18px 0 20px}
+  .opts{display:grid;gap:10px}
+  .opt{text-align:left;background:var(--paper);border:2px solid var(--soft);border-radius:12px;padding:14px 16px;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
+  .opt:hover:not([disabled]){border-color:var(--ink);transform:translateX(4px)}
+  .opt.good{background:#e8f6f4;border-color:var(--teal)}
+  .opt.bad{background:#fde8e2;border-color:var(--accent);animation:shake .3s 2}
+  .explain{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft);display:none}
+  .explain.show{display:block;animation:fadeup .35s}
+  .quiz .btn{margin-top:18px}
+  .score{text-align:center}
+  .score .big{font-family:Georgia,serif;font-size:4rem;color:var(--accent)}
+  .confetti{position:absolute;top:-12px;width:9px;height:14px;animation:drop 2.6s ease-in forwards;pointer-events:none}
+  @keyframes drop{to{transform:translateY(520px) rotate(720deg);opacity:0}}
+
+  /* Pied de page */
+  footer{background:var(--ink);color:var(--paper);padding:80px 0 40px}
+  footer h2{font-size:1.9rem;margin-bottom:20px}
+  footer ol{padding-left:22px;display:grid;gap:10px;font-size:.9rem}
+  footer a{color:var(--gold);word-break:break-all}
+  .legal{margin-top:50px;padding-top:18px;border-top:1px solid rgba(251,248,241,.12);font-size:.78rem;opacity:.65;transition:opacity .3s}
+  .legal:hover,.legal[open]{opacity:.9}
+  .legal summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}
+  .legal summary::-webkit-details-marker{display:none}
+  .legal summary::after{content:"+";font-size:1rem;line-height:1;transition:transform .3s}
+  .legal[open] summary::after{transform:rotate(45deg)}
+  .legal-body{margin-top:12px;display:grid;gap:8px;max-width:820px;line-height:1.55;animation:fadeup .35s}
+  .legal-body a{word-break:normal}
+  .legal-ref{opacity:.7;font-style:italic}
+  .bottom{margin-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem;opacity:.7}
+  #toTop{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--white);border:none;cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(20px);transition:all .3s;z-index:55}
+  #toTop.show{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    .shield .draw{stroke-dashoffset:0}
+  }
+
+  .hero-ico .draw{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 2.4s .3s ease forwards}
+  .hero-ico .pop{transform-box:fill-box;transform-origin:center;animation:pop .6s 1.8s both cubic-bezier(.3,1.6,.6,1)}
+  .hero-ico .float2{animation:float 3s ease-in-out infinite}
+
+  .hero-ico .flow circle{animation:flowout 2.4s ease-in infinite}
+  .hero-ico .flow .d2{animation-delay:.8s}.hero-ico .flow .d3{animation-delay:1.6s}
+  @keyframes flowout{0%{transform:translateX(0);opacity:0}15%{opacity:1}100%{transform:translateX(18px);opacity:0}}
+  .who{margin-top:30px;background:var(--white);border-radius:22px;padding:30px;box-shadow:0 10px 30px rgba(20,33,61,.08)}
+  .who-row{display:flex;gap:18px;flex-wrap:wrap}
+  .who-row label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.9rem;flex:1;min-width:220px}
+  .who-row select,.who-row input{font:inherit;padding:12px 14px;border-radius:10px;border:2px solid var(--soft);background:var(--paper)}
+  .who-out{margin-top:20px;padding:18px 20px;border-radius:14px;font-size:1.02rem;animation:fadeup .35s}
+  .who-out b{display:block;font-family:Georgia,serif;font-size:1.35rem;margin-bottom:4px}
+  .who-out.yes{background:#fdf3de;border-left:6px solid var(--gold)}
+  .who-out.no{background:#e8f6f4;border-left:6px solid var(--teal)}
+  .lic{background:var(--white);border-radius:var(--radius);padding:26px;box-shadow:0 6px 20px rgba(20,33,61,.07);height:100%}
+  .lic h3{font-size:1.3rem;margin:8px 0}
+  .lic-tag{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#bases">Aller au contenu</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="bits" id="bits" aria-hidden="true"></div>
+  <a class="brand" href="#" aria-label="OPEN DATA et collectivités, haut de page"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fbf8f1" fill-opacity=".08" stroke="rgba(251,248,241,.25)"/><ellipse cx="28" cy="16" rx="14" ry="5" fill="none" stroke="#f3a712" stroke-width="3"/><path d="M14 16 v24 c0 2.8 6.3 5 14 5 s14 -2.2 14 -5 v-24" fill="none" stroke="#f3a712" stroke-width="3"/><path d="M14 28 c0 2.8 6.3 5 14 5 s14 -2.2 14 -5" fill="none" stroke="#f3a712" stroke-width="3"/><path d="M44 46 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="#f3a712" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="20" r="3" fill="#f3a712"/><circle cx="54" cy="31" r="2.2" fill="#f3a712"/></svg><span><b>OPEN DATA</b><small>Collectivités</small></span></a>
+  <div class="socials" aria-label="Réseaux sociaux">
+    <a href="https://www.linkedin.com/in/shamsguettaf/" target="_blank" rel="noopener" aria-label="LinkedIn (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12h.01" />
+  <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+  <path d="M22 13a18.15 18.15 0 0 1-20 0" />
+  <rect width="20" height="14" x="2" y="6" rx="2" /></svg>LinkedIn</a>
+    <a href="https://github.com/shamsetdean" target="_blank" rel="noopener" aria-label="GitHub (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg>GitHub</a>
+    <a href="https://x.com/shamsetdean" target="_blank" rel="noopener" aria-label="X (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" /></svg>X</a>
+    <a href="https://www.instagram.com/shamsetdean" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" />
+  <circle cx="12" cy="13" r="3" /></svg>Instagram</a>
+    <a href="https://www.facebook.com/shamsetdean" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0" />
+  <circle cx="10" cy="8" r="5" />
+  <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /></svg>Facebook</a>
+  </div>
+  <div class="wrap">
+    <div>
+      <span class="tag">Guide animé pour les collectivités territoriales</span>
+      <h1><span class="sr-only">L'open data dans les collectivités, expliqué simplement</span><span aria-hidden="true">L'open data,<br><span class="typed" id="typed"></span></span></h1>
+      <p>Ce que les collectivités doivent publier en données ouvertes, à partir de quelle taille, avec quelle licence, et comment protéger les données personnelles. Chaque point renvoie aux textes officiels.</p>
+      <a class="btn" href="#bases">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        Commencer la visite
+      </a>
+    </div>
+    <div class="shield-box" aria-hidden="true"><svg class="shield hero-ico" viewBox="0 0 64 64"><ellipse class="draw" cx="26" cy="14" rx="15" ry="5.5" fill="#183a52" stroke="#f3a712" stroke-width="2"/><path class="draw" d="M11 14 v28 c0 3 6.7 5.5 15 5.5 s15 -2.5 15 -5.5 v-28" fill="#183a52" stroke="#f3a712" stroke-width="2"/><path class="draw" d="M11 28 c0 3 6.7 5.5 15 5.5 s15 -2.5 15 -5.5" fill="none" stroke="#f3a712" stroke-width="2"/><ellipse cx="26" cy="14" rx="15" ry="5.5" fill="none" stroke="#f3a712" stroke-width="2"/><g class="flow"><circle class="d1" cx="44" cy="22" r="2.4" fill="#f3a712"/><circle class="d2" cx="44" cy="30" r="2" fill="#1b998b"/><circle class="d3" cx="44" cy="38" r="2.4" fill="#e4572e"/></g></svg></div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
+</header>
+
+<nav><div class="wrap"><a href="#bases">Les bases</a><a href="#concerne">Concerné ?</a><a href="#quoi">Quoi publier</a><a href="#personnelles">Données personnelles</a><a href="#licences">Licences</a><a href="#jeu">Conforme ou pas</a><a href="#recours">Recours</a><a href="#quiz">Quiz</a><a href="#sources">Sources</a><a href="#mentions">Mentions légales</a></div></nav>
+
+<section id="bases"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 1</span>
+    <h2>L'open data, c'est quoi ?</h2>
+    <p class="lead">L'open data désigne des données librement accessibles, mises à disposition dans un format ouvert et réutilisables par toute personne. Depuis le 7 octobre 2018, l'ouverture « par principe » s'impose à certaines collectivités : elles publient en ligne, sans attendre qu'on le leur demande, une partie de leurs documents et de leurs données.</p>
+    <span class="ref">CRPA, art. L312-1-1 ; guide CADA et CNIL</span>
+  </div>
+  <div class="grid g3">
+    <div class="tl reveal tilt" style="--c:var(--teal)"><div class="yr">2016</div><b>Loi pour une République numérique</b><p>La loi n° 2016-1321 du 7 octobre 2016 crée l'article L312-1-1 du Code des relations entre le public et l'administration (CRPA).</p><span class="ref">CRPA, art. L312-1-1</span></div>
+    <div class="tl reveal tilt" style="--c:var(--gold);--d:.12s"><div class="yr">2018</div><b>L'open data par principe</b><p>Entré en vigueur le 7 octobre 2018 pour les collectivités de plus de 3 500 habitants et les administrations de plus de 50 agents.</p><span class="ref">Réponse ministérielle n° 32220</span></div>
+    <div class="tl reveal tilt" style="--c:var(--accent);--d:.24s"><div class="yr">Gratuit</div><b>La réutilisation</b><p>Par principe, la réutilisation des informations publiées en open data est gratuite, y compris à des fins commerciales.</p><span class="ref">CNIL ; CADA</span></div>
+  </div>
+</div></section>
+<section id="concerne"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 2</span>
+    <h2>Votre collectivité est-elle concernée ?</h2>
+    <p class="lead">L'obligation ne s'applique ni aux collectivités territoriales de moins de 3 500 habitants, ni aux autres administrations de moins de 50 agents en équivalent temps plein. Faites le test.</p>
+    <span class="ref">CRPA, art. L312-1-1</span>
+  </div>
+  <div class="who reveal">
+    <div class="who-row">
+      <label>Type de structure
+        <select id="whoT"><option value="c">Collectivité territoriale (commune, département, région)</option><option value="a">Autre administration (intercommunalité, établissement public...)</option></select></label>
+      <label id="whoL">Nombre d'habitants <input id="whoN" type="number" min="0" step="1" value="12000" inputmode="numeric"></label>
+    </div>
+    <div class="who-out" id="whoOut" aria-live="polite"></div>
+    <p class="hint-kbd">Même non concernée, une structure peut toujours choisir de publier ses données.</p>
+  </div>
+</div></section>
+<section id="quoi"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 3</span>
+    <h2>Les quatre familles de documents à publier</h2>
+    <p class="lead">Pour les structures concernées, l'article L312-1-1 du CRPA vise quatre catégories, sous réserve des secrets protégés par la loi. Retournez les cartes.</p>
+    <span class="ref">CRPA, art. L312-1-1</span>
+    <p class="hint-kbd">Au clavier : touche Tab pour passer d'une carte à l'autre, Entrée ou Espace pour la retourner.</p>
+  </div>
+  <div class="grid g2">
+    <div class="flip reveal"><div class="flip-in"><div class="face front"><span class="num">01</span><h3>Les documents déjà communiqués</h3><small>Retourner la carte</small></div><div class="face back">Les documents communiqués à quelqu'un selon les procédures du CRPA, ainsi que leurs versions mises à jour. Un document transmis à un habitant qui l'a demandé est donc publié pour tous.</div></div></div>
+    <div class="flip reveal" style="--d:.08s"><div class="flip-in"><div class="face front"><span class="num">02</span><h3>Le répertoire des informations publiques</h3><small>Retourner la carte</small></div><div class="face back">Les documents qui figurent dans le répertoire des principaux documents contenant des informations publiques, et le répertoire lui-même.</div></div></div>
+    <div class="flip reveal" style="--d:.16s"><div class="flip-in"><div class="face front"><span class="num">03</span><h3>Les bases de données</h3><small>Retourner la carte</small></div><div class="face back">Les bases de données mises à jour régulièrement, produites ou reçues, et qui ne sont pas déjà diffusées publiquement par ailleurs.</div></div></div>
+    <div class="flip reveal"><div class="flip-in"><div class="face front"><span class="num">04</span><h3>Les données d'intérêt général</h3><small>Retourner la carte</small></div><div class="face back">Les données mises à jour régulièrement dont la publication présente un intérêt économique, social, sanitaire ou environnemental.</div></div></div>
+  </div>
+  <div class="warn reveal"><b>Le format compte :</b> les documents sont mis à disposition dans un format ouvert, aisément réutilisable et exploitable par un traitement automatisé. <span class="ref">CRPA, art. L300-4</span></div>
+</div></section>
+<section id="personnelles"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 4</span>
+    <h2>Avant de publier : les données personnelles</h2>
+    <p class="lead">Publier n'efface pas les règles de protection. Selon la CADA et la CNIL, les documents contenant des données personnelles doivent être anonymisés avant publication, sauf exceptions. Cochez les vérifications faites.</p>
+  </div>
+  <div class="check" id="check">
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Occulter les mentions protégées par un secret</h3><p>Les documents ne sont publiés qu'après occultation des mentions protégées par un secret.</p><span class="ref">CRPA, art. L312-1-2</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Repérer les données personnelles</h3><p>Noms, adresses, numéros, mais aussi les informations qui permettent de reconnaître indirectement une personne.</p><span class="ref">CNIL</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Anonymiser par défaut</h3><p>Un traitement qui empêche l'identification des personnes, avant toute publication.</p><span class="ref">CRPA, art. L312-1-2</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Ou vérifier une exception</h3><p>Une disposition législative autorise la publication, les personnes ont donné leur accord, ou le document relève des catégories de l'article D312-1-3.</p><span class="ref">CRPA, art. L312-1-2 et D312-1-3</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Utiliser le questionnaire CNIL et CADA</h3><p>Un outil en ligne aide à décider si un document peut être publié, et comment.</p><span class="ref">CNIL ; CADA</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Publier dans un format ouvert</h3><p>CSV plutôt que PDF scanné pour un tableau de données.</p><span class="ref">CRPA, art. L300-4</span></div></div>
+  </div>
+  <div class="meter"><div id="meterBar"></div></div>
+  <p class="meter-label" id="meterLabel" aria-live="polite">0 % de la check-list cochée</p>
+</div></section>
+<section id="licences"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 5</span>
+    <h2>Quelle licence choisir ?</h2>
+    <p class="lead">Pour une réutilisation gratuite, l'administration peut adopter une licence, choisie dans une liste fixée par décret qui en compte deux. Sans licence, la réutilisation reste libre et gratuite, dans les conditions du CRPA.</p>
+  </div>
+  <div class="grid g2">
+    <div class="lic reveal tilt"><span class="lic-tag">Licence 1</span><h3>Licence Ouverte 2.0 (Etalab)</h3><p>Elle facilite la réutilisation libre et gratuite des informations publiques. Le réutilisateur doit notamment mentionner la source des données.</p><span class="ref">CRPA, art. D323-2-1 ; data.gouv.fr</span></div>
+    <div class="lic reveal tilt" style="--d:.12s"><span class="lic-tag">Licence 2</span><h3>Open Database License (ODbL)</h3><p>Mêmes conditions que la Licence Ouverte, avec en plus un partage à l'identique : la réutilisation doit être repartagée sous ODbL.</p><span class="ref">CRPA, art. D323-2-1 ; data.gouv.fr</span></div>
+  </div>
+  <div class="warn reveal">Une autre licence n'est possible que si elle est homologuée par l'État. <span class="ref">CRPA, art. D323-2-2</span></div>
+</div></section>
+<section id="jeu"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 6</span>
+    <h2>Conforme ou pas ?</h2>
+    <p class="lead">Dix situations. Pour chacune, la collectivité est-elle dans les clous ?</p>
+  </div>
+  <div class="game reveal" id="game">
+    <div class="game-top"><span id="gCount">Affirmation 1 sur 10</span><span id="gScore">Bonnes réponses : 0</span></div>
+    <div class="stmt" id="gStmt" aria-live="polite"></div>
+    <div class="game-btns" role="group" aria-label="Votre réponse">
+      <button class="gbtn can" data-v="1"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Conforme</button>
+      <button class="gbtn cannot" data-v="0"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Pas conforme</button>
+    </div>
+    <div class="gfeed" id="gFeed" aria-live="polite"></div>
+    <button class="btn" id="gNext" style="display:none;margin-top:16px">Suivante</button>
+    <div class="piles">
+      <div class="pile can"><h4>Conforme</h4><div id="pileCan"></div></div>
+      <div class="pile cannot"><h4>Pas conforme</h4><div id="pileCannot"></div></div>
+    </div>
+  </div>
+</div></section>
+<section id="recours"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 7</span>
+    <h2>Et en cas de refus ?</h2>
+    <p class="lead">Toute personne peut demander la publication en ligne d'un document qui relève de l'obligation. En cas de refus, elle doit saisir la Commission d'accès aux documents administratifs (CADA) avant tout recours devant le juge.</p>
+  </div>
+  <div class="rights">
+    <div class="right reveal"><button>La demande de publication<span class="plus">+</span></button><div class="body">Une personne peut demander à l'administration de publier en ligne un document qui entre dans le champ de l'article L312-1-1. <span class="ref">Réponse ministérielle n° 5501</span></div></div>
+    <div class="right reveal"><button>La saisine de la CADA<span class="plus">+</span></button><div class="body">En cas de refus, le demandeur doit, avant tout recours contentieux, saisir la CADA. <span class="ref">Réponse ministérielle n° 5501</span></div></div>
+    <div class="right reveal"><button>Le questionnaire CNIL et CADA<span class="plus">+</span></button><div class="body">Les deux autorités proposent un questionnaire en ligne pour aider les administrations à décider de la publication d'un document. <span class="ref">CNIL</span></div></div>
+    <div class="right reveal"><button>La plateforme nationale<span class="plus">+</span></button><div class="body">data.gouv.fr publie la liste des licences utilisables et des guides pour ouvrir les données. <span class="ref">data.gouv.fr</span></div></div>
+  </div>
+</div></section>
+<section id="quiz"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 8</span>
+    <h2>Le quiz final</h2>
+    <p class="lead">Huit questions pour vérifier que tout est bien rentré.</p>
+  </div>
+  <div class="quiz reveal" id="quizBox" aria-live="polite"></div>
+</div></section>
+
+
+<footer id="sources"><div class="wrap">
+  <h2>Sources</h2>
+  <ol>
+    <li>Code des relations entre le public et l'administration, Légifrance (articles L300-4, L312-1-1, L312-1-2, D312-1-3, D323-2-1, D323-2-2) : <a href="https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000031366350" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000031366350</a></li>
+    <li>CADA et CNIL, « Guide pratique de la publication en ligne et de la réutilisation des données publiques » : <a href="https://www.cada.fr/sites/default/files/guide_pratique.pdf" target="_blank" rel="noopener">https://www.cada.fr/sites/default/files/guide_pratique.pdf</a></li>
+    <li>CNIL, « Les collectivités territoriales et l'open data : concilier ouverture des données et protection des données personnelles » : <a href="https://cnil.fr/fr/les-collectivites-territoriales-et-lopen-data-concilier-ouverture-des-donnees-et-protection-des" target="_blank" rel="noopener">https://cnil.fr/fr/les-collectivites-territoriales-et-lopen-data-concilier-ouverture-des-donnees-et-protection-des</a></li>
+    <li>CNIL, « La publication en ligne des documents des collectivités territoriales liés à l'exercice de leur pouvoir décisionnaire » : <a href="https://www.cnil.fr/fr/la-publication-en-ligne-des-documents-des-collectivites-territoriales-lies-lexercice-de-leur-pouvoir" target="_blank" rel="noopener">https://www.cnil.fr/fr/la-publication-en-ligne-des-documents-des-collectivites-territoriales-lies-lexercice-de-leur-pouvoir</a></li>
+    <li>CNIL et CADA, questionnaire « Publication en ligne de données publiques : quelles sont les questions à se poser ? » : <a href="https://cnil.fr/fr/webform/publication-en-ligne-de-donnees-publiques-quelles-sont-les-questions-se-poser" target="_blank" rel="noopener">https://cnil.fr/fr/webform/publication-en-ligne-de-donnees-publiques-quelles-sont-les-questions-se-poser</a></li>
+    <li>data.gouv.fr, « Licences de réutilisation » : <a href="https://www.data.gouv.fr/pages/legal/licences" target="_blank" rel="noopener">https://www.data.gouv.fr/pages/legal/licences</a></li>
+    <li>data.gouv.fr, « Respecter les conditions de réutilisation » : <a href="https://guides.data.gouv.fr/guides-open-data/guide-juridique/reutilisateurs-de-donnees/respecter-les-conditions-de-reutilisation" target="_blank" rel="noopener">https://guides.data.gouv.fr/guides-open-data/guide-juridique/reutilisateurs-de-donnees/respecter-les-conditions-de-reutilisation</a></li>
+    <li>FranceArchives, « La réutilisation des archives publiques » : <a href="https://francearchives.gouv.fr/article/28204488" target="_blank" rel="noopener">https://francearchives.gouv.fr/article/28204488</a></li>
+    <li>Assemblée nationale, réponse ministérielle n° 32220 (open data par principe) : <a href="https://questions.assemblee-nationale.fr/dyn/15/questions/QANR5L15QE32220.pdf" target="_blank" rel="noopener">https://questions.assemblee-nationale.fr/dyn/15/questions/QANR5L15QE32220.pdf</a></li>
+    <li>Assemblée nationale, réponse ministérielle n° 5501 (champ de l'obligation et saisine de la CADA) : <a href="https://questions.assemblee-nationale.fr/dyn/15/questions/QANR5L15QE5501.pdf" target="_blank" rel="noopener">https://questions.assemblee-nationale.fr/dyn/15/questions/QANR5L15QE5501.pdf</a></li>
+  </ol>
+
+  <details class="legal" id="mentions">
+    <summary>Mentions légales</summary>
+    <div class="legal-body">
+      <p><b>Éditeur et directeur de la publication :</b> Shams Guettaf, à titre non professionnel. Ses éléments d'identification personnelle ont été communiqués à l'hébergeur.</p>
+      <p><b>Hébergeur :</b> GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820. <a href="https://pages.github.com" target="_blank" rel="noopener">pages.github.com</a></p>
+      <p><b>Données personnelles :</b> cette page ne collecte aucune donnée, ne dépose aucun cookie et ne charge aucune ressource extérieure. Les réponses aux jeux restent dans le navigateur. L'hébergeur indique que l'adresse IP des visiteurs d'un site GitHub Pages est enregistrée à des fins de sécurité (<a href="https://docs.github.com/fr/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">documentation GitHub Pages</a>).</p>
+      <p><b>Contenu :</b> document de sensibilisation, qui ne remplace ni les textes officiels ni l'avis d'un juriste. Seuls les textes publiés sur Légifrance font foi. Les liens externes relèvent de la responsabilité de leurs éditeurs.</p>
+      <p class="legal-ref">Mentions établies conformément à l'article 1er-1 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique.</p>
+    </div>
+  </details>
+
+  <div class="bottom">
+    <span>Document mis à jour le 1er décembre 2026 à partir des textes en vigueur à cette date.</span>
+    <a href="#" style="color:inherit">Retour en haut</a>
+  </div>
+</div></footer>
+
+<button id="toTop" aria-label="Retour en haut"><svg class="ico" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+const CFG={"words": ["sans jargon", "en clair", "pour les collectivités", "pas à pas"], "orbit": [], "checkDone": "vos documents sont prêts à être publiés.", "game": [{"s": "Une commune de 2 000 habitants est obligée de publier ses bases de données en open data.", "v": 0, "e": "L'obligation de l'article L312-1-1 ne s'applique pas aux collectivités territoriales de moins de 3 500 habitants. Elles peuvent toutefois publier volontairement."}, {"s": "Une ville de 20 000 habitants met en ligne le document qu'elle a communiqué à un habitant qui l'avait demandé.", "v": 1, "e": "Les documents communiqués selon les procédures du CRPA font partie des catégories à publier (CRPA, art. L312-1-1)."}, {"s": "Publier la liste des bénéficiaires d'une aide sociale avec leurs noms et adresses, sans anonymisation.", "v": 0, "e": "Les documents contenant des données personnelles doivent être anonymisés avant publication, sauf exceptions prévues par le CRPA (art. L312-1-2)."}, {"s": "Publier la base de données des équipements sportifs, mise à jour chaque année, au format CSV.", "v": 1, "e": "Une base de données mise à jour régulièrement entre dans les catégories à publier, dans un format ouvert et réutilisable (CRPA, art. L312-1-1 et L300-4)."}, {"s": "Exiger une redevance d'une entreprise qui réutilise les données ouvertes de la collectivité.", "v": 0, "e": "Par principe, la réutilisation des informations publiées en open data est gratuite. Une redevance n'est possible que dans des cas limités (CNIL ; CADA)."}, {"s": "Placer un jeu de données sous Licence Ouverte 2.0.", "v": 1, "e": "C'est l'une des deux licences prévues par l'article D323-2-1 du CRPA pour la réutilisation gratuite."}, {"s": "Publier un tableau de données sous forme de PDF scanné illisible par un logiciel.", "v": 0, "e": "Les documents doivent être dans un format ouvert, aisément réutilisable et exploitable par un traitement automatisé (CRPA, art. L300-4)."}, {"s": "Rédiger sa propre licence maison et l'appliquer sans démarche particulière.", "v": 0, "e": "Une licence autre que la Licence Ouverte ou l'ODbL doit être homologuée par l'État (CRPA, art. D323-2-2 ; data.gouv.fr)."}, {"s": "Publier les données de qualité de l'air relevées chaque semaine par la collectivité.", "v": 1, "e": "Des données mises à jour régulièrement dont la publication présente un intérêt sanitaire ou environnemental font partie des catégories visées (CRPA, art. L312-1-1)."}, {"s": "Un habitant qui se voit refuser une publication saisit directement le tribunal administratif.", "v": 0, "e": "En cas de refus de publication, le demandeur doit d'abord saisir la Commission d'accès aux documents administratifs (CADA), avant tout recours contentieux (réponse ministérielle n° 5501)."}], "quiz": [{"q": "Depuis quand l'open data « par principe » s'applique-t-il ?", "o": ["Le 7 octobre 2018", "Le 1er janvier 2000", "Il n'est pas encore en vigueur"], "a": 0, "e": "Il est entré en vigueur le 7 octobre 2018, selon une réponse ministérielle publiée à l'Assemblée nationale."}, {"q": "Quelles collectivités territoriales ne sont pas soumises à l'obligation ?", "o": ["Celles de moins de 3 500 habitants", "Celles de moins de 50 000 habitants", "Aucune"], "a": 0, "e": "L'article L312-1-1 du CRPA exclut les collectivités territoriales de moins de 3 500 habitants."}, {"q": "Pour les autres administrations, le seuil est de :", "o": ["10 agents", "50 agents en équivalent temps plein", "500 agents"], "a": 1, "e": "L'obligation vise les administrations de plus de cinquante personnes en équivalent temps plein (guide CADA et CNIL)."}, {"q": "Avant de publier un document contenant des données personnelles, il faut en principe :", "o": ["L'anonymiser", "Le signer", "L'imprimer"], "a": 0, "e": "Anonymisation sauf exceptions : disposition législative, accord des personnes, ou catégories de l'article D312-1-3 (CRPA, art. L312-1-2)."}, {"q": "Combien de licences gratuites l'article D323-2-1 du CRPA prévoit-il ?", "o": ["Une", "Deux : Licence Ouverte et ODbL", "Dix"], "a": 1, "e": "La Licence Ouverte de réutilisation d'informations publiques et l'Open Database License."}, {"q": "Quelle licence impose de repartager la réutilisation sous la même licence ?", "o": ["La Licence Ouverte 2.0", "L'ODbL", "Aucune"], "a": 1, "e": "L'ODbL impose un partage à l'identique (data.gouv.fr)."}, {"q": "Par principe, la réutilisation des données ouvertes est :", "o": ["Payante", "Gratuite", "Interdite aux entreprises"], "a": 1, "e": "Le principe est la gratuité, une redevance n'étant possible que dans des cas limités (CADA ; CNIL)."}, {"q": "Après un refus de publication, le demandeur saisit d'abord :", "o": ["La CADA", "Le préfet", "La CNIL"], "a": 0, "e": "La saisine de la CADA est obligatoire avant tout recours contentieux (réponse ministérielle n° 5501)."}], "quizPerfect": "Sans faute. Vos données peuvent sortir au grand jour."};
+
+function EXTRA(){
+  const t=document.getElementById('whoT'),n=document.getElementById('whoN'),l=document.getElementById('whoL'),o=document.getElementById('whoOut');
+  if(!t)return;
+  const run=()=>{const coll=t.value==='c';l.firstChild.textContent=coll?"Nombre d'habitants ":"Nombre d'agents (équivalent temps plein) ";
+    const v=+n.value||0,limit=coll?3500:50,yes=coll?v>=limit:v>limit;
+    o.className='who-out '+(yes?'yes':'no');
+    o.innerHTML=yes?'<b>Oui, votre structure est concernée</b>Elle doit publier en ligne les quatre familles de documents, en anonymisant les données personnelles.'
+      :'<b>Non, pas d\'obligation</b>'+(coll?'Les collectivités de moins de 3 500 habitants sont exclues de l\'obligation.':'Les administrations de cinquante agents ou moins en équivalent temps plein sont exclues.')+' La publication volontaire reste possible.'};
+  t.onchange=()=>{n.value=t.value==='c'?12000:80;run()};n.oninput=run;run();
+}
+
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Titre tapé à la machine
+const words=CFG.words;
+let wi=0,ci=0,del=false;const typed=$('#typed');
+(function type(){const w=words[wi];typed.textContent=w.slice(0,ci);
+  if(!del&&ci<w.length){ci++;setTimeout(type,70)}
+  else if(!del){del=true;setTimeout(type,1800)}
+  else if(ci>0){ci--;setTimeout(type,35)}
+  else{del=false;wi=(wi+1)%words.length;setTimeout(type,300)}})();
+
+// Pluie de bits
+const bits=$('#bits');
+for(let i=0;i<34;i++){const s=document.createElement('span');s.className='bit';
+  s.textContent=Math.random()>.5?'1':'0';s.style.left=Math.random()*100+'%';
+  s.style.fontSize=(10+Math.random()*18)+'px';s.style.animationDuration=(6+Math.random()*10)+'s';
+  s.style.animationDelay=(-Math.random()*12)+'s';bits.appendChild(s)}
+
+// Satellites de l'orbite, placés en cercle
+(function(){const ring=$('.ring');if(!ring)return;ring.innerHTML='';
+  CFG.orbit.forEach((t,i)=>{
+    const a=i*Math.PI/2-Math.PI/2,r=44;const d=document.createElement('div');d.className='sat';
+    d.style.left=(50+r*Math.cos(a))+'%';d.style.top=(50+r*Math.sin(a))+'%';
+    d.innerHTML='<span>'+t+'</span>';ring.appendChild(d)})})();
+
+// Défilement : barre, menu actif, bouton haut, parcours
+const bar=$('#progress'),toTop=$('#toTop'),navLinks=$$('nav a');
+const secs=navLinks.map(a=>document.querySelector(a.getAttribute('href')));
+function onScroll(){const h=document.documentElement;
+  bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  toTop.classList.toggle('show',h.scrollTop>600);
+  let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)cur=i});
+  navLinks.forEach((a,i)=>a.classList.toggle('active',i===cur));
+  if(!$('#path'))return;const p=$('#path').getBoundingClientRect(),vh=innerHeight;
+  const ratio=Math.min(1,Math.max(0,(vh*.6-p.top)/p.height));
+  $('#pathFill').style.height=(ratio*100)+'%';
+  $$('#path .step').forEach(st=>st.classList.toggle('lit',st.getBoundingClientRect().top<vh*.6))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+$$('a[href="#mentions"]').forEach(a=>a.addEventListener('click',()=>$('#mentions').open=true));
+
+// Apparition au défilement, compteurs, barres
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+  e.target.classList.add('on');
+  e.target.querySelectorAll('.counter').forEach(countUp);
+  e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');
+  io.unobserve(e.target)}),{threshold:.15});
+$$('.reveal').forEach(el=>io.observe(el));
+function countUp(el){if(el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.to;let n=0;
+  const t=setInterval(()=>{n++;el.textContent=n;if(n>=to)clearInterval(t)},60)}
+
+// Inclinaison 3D au survol
+if(!reduce)$$('.tilt').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(700px) rotateX(${-y*8}deg) rotateY(${x*8}deg) translateY(-4px)`});
+  c.addEventListener('mouseleave',()=>c.style.transform='')});
+
+// Effet d'onde sur les boutons
+document.addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b)return;
+  const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='ripple';
+  const d=Math.max(r.width,r.height);s.style.width=s.style.height=d+'px';
+  s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';
+  b.appendChild(s);setTimeout(()=>s.remove(),650)});
+
+// Détecteur, cartes, accordéon
+$$('.chip').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('open')));
+$$('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('turned')));
+$$('.right button').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+
+
+// Accessibilité clavier et lecteurs d'écran
+function activable(el,role,onAct){el.setAttribute('tabindex','0');el.setAttribute('role',role);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onAct()}})}
+$$('.chip').forEach(c=>{const ans=c.querySelector('.ans');ans.id=ans.id||('ans'+Math.random().toString(36).slice(2));
+  c.setAttribute('aria-expanded','false');c.setAttribute('aria-controls',ans.id);
+  activable(c,'button',()=>c.click());
+  new MutationObserver(()=>c.setAttribute('aria-expanded',c.classList.contains('open'))).observe(c,{attributes:true,attributeFilter:['class']})});
+$$('.flip').forEach(f=>{const fr=f.querySelector('.front'),bk=f.querySelector('.back');
+  f.setAttribute('aria-label',fr.querySelector('h3').textContent+' : retourner la carte');
+  const sync=()=>{const t=f.classList.contains('turned');f.setAttribute('aria-pressed',t);fr.setAttribute('aria-hidden',t);bk.setAttribute('aria-hidden',!t);bk.setAttribute('aria-live','polite')};
+  activable(f,'button',()=>f.click());sync();
+  new MutationObserver(sync).observe(f,{attributes:true,attributeFilter:['class']})});
+$$('#check .item').forEach(i=>{i.setAttribute('aria-checked','false');
+  i.setAttribute('aria-label',i.querySelector('h3').textContent);
+  activable(i,'checkbox',()=>i.click());
+  new MutationObserver(()=>i.setAttribute('aria-checked',i.classList.contains('done'))).observe(i,{attributes:true,attributeFilter:['class']})});
+$$('.right button').forEach(b=>{const body=b.nextElementSibling;body.id='r'+Math.random().toString(36).slice(2);
+  b.setAttribute('aria-controls',body.id);b.setAttribute('aria-expanded','false');
+  b.querySelector('.plus').setAttribute('aria-hidden','true');
+  b.addEventListener('click',()=>b.setAttribute('aria-expanded',b.parentElement.classList.contains('open')))});
+$$('.ring,.orbit-zone').forEach(e=>e.setAttribute('aria-hidden','true'));
+
+// Check-list
+const items=$$('#check .item');
+items.forEach(i=>i.addEventListener('click',()=>{i.classList.toggle('done');
+  const p=Math.round(items.filter(x=>x.classList.contains('done')).length/items.length*100);
+  $('#meterBar').style.width=p+'%';
+  $('#meterLabel').textContent=p+' % de la check-list cochée'+(p===100?' : '+CFG.checkDone:'')}));
+
+// Jeu peut / ne peut pas
+const G=CFG.game||[];
+let gi=0,gs=0;
+function gRender(){const it=G[gi];$('#gCount').textContent=`Affirmation ${gi+1} sur ${G.length}`;
+  const st=$('#gStmt');st.classList.add('out');
+  setTimeout(()=>{st.textContent=it.s;st.classList.remove('out')},200);
+  $$('.gbtn').forEach(b=>b.disabled=false);$('#gFeed').className='gfeed';$('#gNext').style.display='none'}
+if(G.length){$$('.gbtn').forEach(b=>b.addEventListener('click',()=>{const it=G[gi],ok=(+b.dataset.v===it.v);
+  if(ok)gs++;$('#gScore').textContent='Bonnes réponses : '+gs;
+  $$('.gbtn').forEach(x=>x.disabled=true);
+  const f=$('#gFeed');f.innerHTML=(ok?'<b>Bien vu.</b> ':'<b>Raté.</b> ')+it.e;f.className='gfeed show';
+  const d=document.createElement('div');d.textContent=it.s;$(it.v?'#pileCan':'#pileCannot').appendChild(d);
+  const n=$('#gNext');n.style.display='inline-flex';setTimeout(()=>n.focus(),50);
+  if(gi===G.length-1){n.textContent='Rejouer';n.onclick=()=>{gi=0;gs=0;$('#gScore').textContent='Bonnes réponses : 0';$('#pileCan').innerHTML='';$('#pileCannot').innerHTML='';n.textContent='Suivante';gRender()}}
+  else n.onclick=()=>{gi++;gRender();setTimeout(()=>$('.gbtn.can').focus(),250)}}));
+gRender();}
+
+// Quiz final
+const Q=CFG.quiz;
+let qi=0,score=0;const box=$('#quizBox');
+function confetti(){const c=['#e4572e','#f3a712','#1b998b','#14213d'];
+  for(let i=0;i<60;i++){const s=document.createElement('span');s.className='confetti';
+    s.style.left=Math.random()*100+'%';s.style.background=c[i%4];s.style.animationDelay=Math.random()*.6+'s';
+    box.appendChild(s);setTimeout(()=>s.remove(),3400)}}
+function render(){
+  if(qi>=Q.length){box.innerHTML=`<div class="score"><div class="big">${score}/${Q.length}</div><p>${score===Q.length?CFG.quizPerfect:score>=Q.length-2?"Très bien, les bases sont solides.":"Un petit tour dans les chapitres et ce sera parfait."}</p><button class="btn" id="replay">Rejouer</button></div>`;
+    $('#replay').onclick=()=>{qi=0;score=0;render()};if(score>=Q.length-2&&!reduce)confetti();return}
+  const it=Q[qi];
+  box.innerHTML=`<div class="q-head"><span>Question ${qi+1} sur ${Q.length}</span><span>Score : ${score}</span></div><div class="q-bar"><i style="width:${qi/Q.length*100}%"></i></div><div class="q-text">${it.q}</div><div class="opts">${it.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><div class="explain"></div><button class="btn" style="display:none">Question suivante</button>`;
+  box.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    const i=+b.dataset.i;box.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    box.querySelectorAll('.opt')[it.a].classList.add('good');
+    if(i===it.a)score++;else b.classList.add('bad');
+    const ex=box.querySelector('.explain');ex.className='explain show';ex.innerHTML=(i===it.a?'<b>Exact.</b> ':'<b>Pas tout à fait.</b> ')+it.e;
+    const n=box.querySelector('.btn');n.style.display='inline-flex';n.onclick=()=>{qi++;render();const f=box.querySelector('.opt');if(f)f.focus()};n.focus()}))}
+render();
+
+if(window.EXTRA)EXTRA();
+
+</script>
+</body>
+</html>
