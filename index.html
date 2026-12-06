@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://shamsetdean.github.io/open-data/og-image.png">
 <style>
   :root{
-    --ink:#14213d; --paper:#fbf8f1; --accent:#e4572e; --teal:#1b998b;
+    --ink:#14213d; --paper:#fbf8f1; --accent:#b0380c; --teal:#1b998b;
     --gold:#f3a712; --soft:#e9e4d8; --muted:#5b6478; --white:#ffffff;
     --navh:52px; --radius:18px;
   }
@@ -314,6 +314,10 @@
   .lic h3{font-size:1.3rem;margin:8px 0}
   .lic-tag{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
 
+
+/* Accessibilité (RGAA, critère 3.3) : contrastes renforcés sur fond clair */
+.tl,.back,.lvl,.badge,.home{--teal:#0f766e}
+.tl{--gold:#a16207}
 </style>
 </head>
 <body>
@@ -349,7 +353,7 @@
         Commencer la visite
       </a>
     </div>
-    <div class="shield-box" aria-hidden="true"><svg class="shield hero-ico" viewBox="0 0 64 64"><ellipse class="draw" cx="26" cy="14" rx="15" ry="5.5" fill="#183a52" stroke="#f3a712" stroke-width="2"/><path class="draw" d="M11 14 v28 c0 3 6.7 5.5 15 5.5 s15 -2.5 15 -5.5 v-28" fill="#183a52" stroke="#f3a712" stroke-width="2"/><path class="draw" d="M11 28 c0 3 6.7 5.5 15 5.5 s15 -2.5 15 -5.5" fill="none" stroke="#f3a712" stroke-width="2"/><ellipse cx="26" cy="14" rx="15" ry="5.5" fill="none" stroke="#f3a712" stroke-width="2"/><g class="flow"><circle class="d1" cx="44" cy="22" r="2.4" fill="#f3a712"/><circle class="d2" cx="44" cy="30" r="2" fill="#1b998b"/><circle class="d3" cx="44" cy="38" r="2.4" fill="#e4572e"/></g></svg></div>
+    <div class="shield-box" aria-hidden="true"><svg class="shield hero-ico" viewBox="0 0 64 64"><ellipse class="draw" cx="26" cy="14" rx="15" ry="5.5" fill="#183a52" stroke="#f3a712" stroke-width="2"/><path class="draw" d="M11 14 v28 c0 3 6.7 5.5 15 5.5 s15 -2.5 15 -5.5 v-28" fill="#183a52" stroke="#f3a712" stroke-width="2"/><path class="draw" d="M11 28 c0 3 6.7 5.5 15 5.5 s15 -2.5 15 -5.5" fill="none" stroke="#f3a712" stroke-width="2"/><ellipse cx="26" cy="14" rx="15" ry="5.5" fill="none" stroke="#f3a712" stroke-width="2"/><g class="flow"><circle class="d1" cx="44" cy="22" r="2.4" fill="#f3a712"/><circle class="d2" cx="44" cy="30" r="2" fill="#1b998b"/><circle class="d3" cx="44" cy="38" r="2.4" fill="#b0380c"/></g></svg></div>
   </div>
   <div class="scroll-hint" aria-hidden="true"></div>
 </header>
@@ -667,7 +671,7 @@ gRender();}
 // Quiz final
 const Q=CFG.quiz;
 let qi=0,score=0;const box=$('#quizBox');
-function confetti(){const c=['#e4572e','#f3a712','#1b998b','#14213d'];
+function confetti(){const c=['#b0380c','#f3a712','#1b998b','#14213d'];
   for(let i=0;i<60;i++){const s=document.createElement('span');s.className='confetti';
     s.style.left=Math.random()*100+'%';s.style.background=c[i%4];s.style.animationDelay=Math.random()*.6+'s';
     box.appendChild(s);setTimeout(()=>s.remove(),3400)}}
